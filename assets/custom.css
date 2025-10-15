@@ -1,0 +1,99 @@
+/* Google font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root{
+  --bg: #0b1220;
+  --panel: rgba(255,255,255,.06);
+  --panel-light: rgba(255,255,255,.08);
+  --line: rgba(255,255,255,.14);
+  --text: #e8edf7;
+  --muted: #9aa5b5;
+  --brand: #7cd2ff;
+  --accent: #a3ffb0;
+  --danger: #ff7676;
+  --blur: 14px;
+  --radius: 16px;
+}
+
+*{ box-sizing: border-box; }
+html, body, #_dash-app-content, #_dash-global-error-container { height:100%; }
+body{
+  margin:0; background: radial-gradient(1200px 600px at 20% -10%, #12223d 10%, transparent 60%) , var(--bg);
+  color: var(--text); font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Layout */
+.app-shell{
+  display:grid; grid-template-columns: 340px 1fr; gap: 22px; padding: 22px; min-height:100vh;
+}
+.sidebar{
+  position:sticky; top:22px; height:calc(100vh - 44px); overflow:auto;
+  padding:18px 16px; border-radius: var(--radius); border:1px solid var(--line);
+}
+.glass{ background: var(--panel); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur)); box-shadow: 0 10px 30px rgba(0,0,0,.25) inset, 0 10px 30px rgba(0,0,0,.2); }
+
+.brand{ display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+.brand-mark{ font-weight:700; font-size: 20px; letter-spacing:.3px; color: var(--accent); }
+.sep{ border:0; border-top:1px solid var(--line); margin:16px 0; }
+
+.group{ display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+.group > label{ font-weight:600; color:var(--text); }
+.grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+.small, small{ color:var(--muted); }
+
+/* Inputs */
+.input, .dropdown .Select-control{
+  width:100%; background: rgba(0,0,0,.28); color: var(--text); border:1px solid var(--line);
+  padding:10px 12px; border-radius: 12px;
+}
+.input:focus{ outline:2px solid #6bdcff; border-color: transparent; }
+.check{ width:18px; height:18px; margin-right:8px; accent-color:#6bdcff; }
+.check-label{ display:block; margin:6px 0; user-select:none; }
+
+.dash-dropdown .Select-control{ background: rgba(0,0,0,.28) !important; border:1px solid var(--line) !important; border-radius:12px !important; }
+.dash-dropdown .Select-value-label{ color: var(--text) !important; }
+.dash-dropdown .Select-menu-outer{ background: #0f1a2c !important; border:1px solid var(--line) !important; }
+
+.rc-slider{ padding:12px 0; }
+.rc-slider-rail{ background:#23314b; }
+.rc-slider-track{ background:#6bdcff; }
+.rc-slider-handle{ border:2px solid #6bdcff; background:#0b1220; }
+
+/* Buttons */
+.btn{ border-radius: 12px; padding:10px 14px; font-weight:600; border:1px solid var(--line); background: var(--panel-light); color: var(--text); cursor:pointer; }
+.btn.primary{ background: linear-gradient(90deg, #6bdcff, #a3ffb0); color:#0b1220; border:0; }
+.btn.ghost{ background: transparent; }
+.btn.danger{ border-color: rgba(255,118,118,.5); color:#ffd1d1; }
+.btn:hover{ filter: brightness(1.05); }
+
+/* Main */
+.main{ display:flex; flex-direction:column; gap:18px; }
+.header{ display:flex; align-items:center; justify-content: space-between; padding: 6px 4px; }
+.header h1{ margin:0; font-size: 22px; font-weight:700; letter-spacing:.2px; }
+.header-right{ display:flex; align-items:center; gap:10px; }
+
+.theme-toggle{ margin-left:6px; }
+.toggle-input{ width:18px; height:18px; margin-right:8px; }
+.toggle-label{ user-select:none; }
+
+/* Canvas */
+.canvas{
+  position:relative; padding:12px; border-radius: var(--radius);
+  border:1px solid var(--line);
+  min-height: 560px;
+}
+#fig{ min-height:510px; }
+
+/* Hint */
+.hint{
+  position:absolute; right:16px; bottom:12px; font-size:.85rem; color:var(--muted);
+}
+
+/* Seeds list */
+.seed-list{ color: var(--text); }
+.muted{ color: var(--muted); }
+
+/* DataTable override to blend with glass */
+.dash-table-container .row{ margin:0 !important; }
+.dash-spreadsheet-container{ background: transparent !important; }
+.dash-spreadsheet-menu{ background: transparent !important; }
